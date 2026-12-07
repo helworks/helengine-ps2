@@ -22,6 +22,9 @@ public sealed class Ps2NativeBuildExecutor : IPs2NativeBuildExecutor {
             throw new ArgumentNullException(nameof(workspace));
         }
 
+        IReadOnlyList<string> benchmarkArguments = Ps2BenchmarkNativeSettings.ReadArguments();
+        string benchmarkImage = Ps2BenchmarkNativeSettings.ReadSdkImage(benchmarkArguments.Count > 0);
+
         ValidateRenderManager3DContractPairing(workspace.RepositoryRootPath, workspace.GeneratedCoreRootPath);
         ValidateGeneratedCoreSources(workspace.GeneratedCoreRootPath);
         string nativeBuildRootPath = Path.GetDirectoryName(workspace.NativeExecutablePath);
@@ -29,40 +32,62 @@ public sealed class Ps2NativeBuildExecutor : IPs2NativeBuildExecutor {
             throw new InvalidOperationException("The PS2 native executable path must have a parent build directory.");
         }
 
+        IReadOnlyList<IReadOnlyList<string>> commands = CreateNativeBuildCommands(workspace, benchmarkArguments, benchmarkImage);
         Directory.CreateDirectory(nativeBuildRootPath);
+        foreach (IReadOnlyList<string> arguments in commands) {
+            RunProcess("docker", arguments, workspace.RepositoryRootPath, cancellationToken);
+        }
+    }
 
-        RunProcess(
-            "docker",
-            [
-                "build",
-                "-t",
-                DockerImageTag,
-                workspace.RepositoryRootPath
-            ],
-            workspace.RepositoryRootPath,
-            cancellationToken);
+    /// <summary>Plans native Docker commands without creating outputs or starting processes.</summary>
+    /// <param name="workspace">Prepared PS2 workspace whose paths are formatted into arguments.</param>
+    /// <returns>The unchanged ordinary build/run pair, or one no-pull benchmark run using the required immutable image.</returns>
+    public static IReadOnlyList<IReadOnlyList<string>> CreateNativeBuildCommands(Ps2BuildWorkspace workspace) {
+        if (workspace == null) {
+            throw new ArgumentNullException(nameof(workspace));
+        }
+        IReadOnlyList<string> benchmarkArguments = Ps2BenchmarkNativeSettings.ReadArguments();
+        string benchmarkImage = Ps2BenchmarkNativeSettings.ReadSdkImage(benchmarkArguments.Count > 0);
+        return CreateNativeBuildCommands(workspace, benchmarkArguments, benchmarkImage);
+    }
 
-        RunProcess(
-            "docker",
-            [
-                "run",
-                "--rm",
-                "-v",
-                $"{workspace.RepositoryRootPath}:/workspace:ro",
-                "-v",
-                $"{workspace.GeneratedCoreRootPath}:/generated-core:ro",
-                "-v",
-                $"{nativeBuildRootPath}:/build-output",
-                "-w",
-                "/workspace",
-                "-e",
-                "HELENGINE_CORE_CPP_ROOT=/generated-core",
-                DockerImageTag,
-                "make",
-                "BUILD_DIR=/build-output"
-            ],
-            workspace.RepositoryRootPath,
-            cancellationToken);
+    /// <summary>Formats the admitted image and benchmark request shared by Build and the pure planner.</summary>
+    /// <param name="workspace">Prepared workspace.</param>
+    /// <param name="benchmarkArguments">Strictly validated Make arguments, or an empty ordinary request.</param>
+    /// <param name="benchmarkImage">Already validated immutable image for benchmark mode.</param>
+    /// <returns>Ordered child command argument lists.</returns>
+    static IReadOnlyList<IReadOnlyList<string>> CreateNativeBuildCommands(Ps2BuildWorkspace workspace, IReadOnlyList<string> benchmarkArguments, string benchmarkImage) {
+        string nativeBuildRootPath = Path.GetDirectoryName(workspace.NativeExecutablePath);
+        if (string.IsNullOrWhiteSpace(nativeBuildRootPath)) {
+            throw new InvalidOperationException("The PS2 native executable path must have a parent build directory.");
+        }
+        bool benchmarkEnabled = benchmarkArguments.Count > 0;
+        string image = benchmarkEnabled ? benchmarkImage : DockerImageTag;
+        IReadOnlyList<string> pullArguments = benchmarkEnabled ? ["--pull=never"] : [];
+        List<IReadOnlyList<string>> commands = [];
+        if (!benchmarkEnabled) {
+            commands.Add(["build", "-t", DockerImageTag, workspace.RepositoryRootPath]);
+        }
+        commands.Add([
+            "run",
+            .. pullArguments,
+            "--rm",
+            "-v",
+            $"{workspace.RepositoryRootPath}:/workspace:ro",
+            "-v",
+            $"{workspace.GeneratedCoreRootPath}:/generated-core:ro",
+            "-v",
+            $"{nativeBuildRootPath}:/build-output",
+            "-w",
+            "/workspace",
+            "-e",
+            "HELENGINE_CORE_CPP_ROOT=/generated-core",
+            image,
+            "make",
+            "BUILD_DIR=/build-output",
+            .. benchmarkArguments
+        ]);
+        return commands;
     }
 
     /// <summary>
@@ -293,10 +318,11 @@ public sealed class Ps2NativeBuildExecutor : IPs2NativeBuildExecutor {
             throw new ArgumentNullException(nameof(workspace));
         }
 
+        IReadOnlyList<string> arguments = CreatePackageIsoArguments(workspace);
         Directory.CreateDirectory(workspace.ArtifactRootPath);
         RunProcess(
             "docker",
-            CreatePackageIsoArguments(workspace),
+            arguments,
             workspace.RepositoryRootPath,
             cancellationToken);
     }
@@ -311,15 +337,20 @@ public sealed class Ps2NativeBuildExecutor : IPs2NativeBuildExecutor {
             throw new ArgumentNullException(nameof(workspace));
         }
 
+        IReadOnlyList<string> benchmarkArguments = Ps2BenchmarkNativeSettings.ReadArguments();
+        string benchmarkImage = Ps2BenchmarkNativeSettings.ReadSdkImage(benchmarkArguments.Count > 0);
+        IReadOnlyList<string> pullArguments = benchmarkArguments.Count > 0 ? ["--pull=never"] : [];
+
         return
         [
             "run",
+            .. pullArguments,
             "--rm",
             "-v",
             $"{workspace.ArtifactRootPath}:/export",
             "-w",
             "/export",
-            DockerImageTag,
+            benchmarkArguments.Count > 0 ? benchmarkImage : DockerImageTag,
             "xorriso",
             "-as",
             "mkisofs",
