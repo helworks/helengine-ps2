@@ -2514,7 +2514,8 @@ public class Ps2PlatformAssetBuilderTests {
     static SceneAssetReference CreateSceneReference(SceneAssetReferenceSourceKind sourceKind, string relativePath, string providerId, string assetId) {
         MethodInfo method = typeof(global::helengine.SceneAssetReferenceFactory).GetMethod(
             "Rehydrate",
-            BindingFlags.Static | BindingFlags.NonPublic)
+            BindingFlags.Static | BindingFlags.NonPublic, null,
+            [typeof(SceneAssetReferenceSourceKind), typeof(string), typeof(string), typeof(string)], null)
             ?? throw new InvalidOperationException("SceneAssetReferenceFactory.Rehydrate was not found.");
         return (SceneAssetReference)method.Invoke(null, [sourceKind, relativePath, providerId, assetId]);
     }
