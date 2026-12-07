@@ -227,7 +227,7 @@ public sealed class Ps2PlatformAssetBuilder : IPlatformAssetBuilder, IPlatformLa
             cancellationToken.ThrowIfCancellationRequested();
             PlatformBuildArtifact artifact = cookedArtifacts[index];
             string relative = Ps2TextureCookPath.Normalize(artifact.RelativePath);
-            string outputRelative = IsModelArtifact(artifact) ? Path.ChangeExtension(relative, ".phm").Replace('\\', '/') : relative;
+            string outputRelative = IsGpuModelArtifact(artifact) ? Path.ChangeExtension(relative, ".phm").Replace('\\', '/') : relative;
             Ps2TextureCookPath.Reserve(reserved, outputRelative);
             outputRelatives[index] = outputRelative;
             sources[index] = Ps2TextureCookPath.ResolveDestination(Directory.GetCurrentDirectory(), relative);
@@ -245,6 +245,16 @@ public sealed class Ps2PlatformAssetBuilder : IPlatformAssetBuilder, IPlatformLa
         for (int index = 0; index < cookedArtifacts.Length; index++) {
             cancellationToken.ThrowIfCancellationRequested();
             PlatformBuildArtifact artifact = cookedArtifacts[index];
+            if (IsCpuReadableModelArtifact(artifact)) {
+                // Older staging converted CPU companions too; its generic alias can shadow the raw model on disc.
+                string obsoleteRelative = Path.ChangeExtension(outputRelatives[index], ".phm").Replace('\\', '/');
+                if (!reserved.Contains(obsoleteRelative)) {
+                    string obsoletePath = Ps2TextureCookPath.ResolveDestination(root, obsoleteRelative);
+                    if (File.Exists(obsoletePath)) File.Delete(obsoletePath);
+                    fingerprintStore.Forget(obsoleteRelative);
+                    anyOutputForgotten = true;
+                }
+            }
             fingerprints[index] = Ps2CookFingerprintStore.ComputeSourceFileFingerprint(sources[index], artifact.ArtifactKind, artifact.LogicalArtifactId);
             upToDate[index] = fingerprintStore.IsUpToDate(outputRelatives[index], fingerprints[index], destinations[index]);
             if (!upToDate[index]) {
@@ -265,7 +275,7 @@ public sealed class Ps2PlatformAssetBuilder : IPlatformAssetBuilder, IPlatformLa
                 continue;
             }
             Directory.CreateDirectory(Path.GetDirectoryName(destinations[index]));
-            if (IsModelArtifact(artifact)) {
+            if (IsGpuModelArtifact(artifact)) {
                 WritePs2ModelAsset(artifact, sources[index], destinations[index]);
             } else {
                 File.Copy(sources[index], destinations[index], true);
@@ -306,13 +316,23 @@ public sealed class Ps2PlatformAssetBuilder : IPlatformAssetBuilder, IPlatformLa
     /// Returns whether one staged cooked artifact should be rewritten into the PS2-owned cooked model payload.
     /// </summary>
     /// <param name="artifact">Artifact metadata to inspect.</param>
-    /// <returns>True when the artifact is a model payload; otherwise false.</returns>
-    static bool IsModelArtifact(PlatformBuildArtifact artifact) {
+    /// <returns>True for GPU models, excluding generic companions consumed through ModelAsset by CPU rendering.</returns>
+    static bool IsGpuModelArtifact(PlatformBuildArtifact artifact) {
         if (artifact == null) {
             throw new ArgumentNullException(nameof(artifact));
         }
 
-        return string.Equals(artifact.ArtifactKind, "model", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(artifact.ArtifactKind, "model", StringComparison.OrdinalIgnoreCase)
+            && !IsCpuReadableModelArtifact(artifact);
+    }
+
+    /// <summary>Identifies the existing cook namespace whose consumers require generic ModelAsset geometry.</summary>
+    /// <param name="artifact">Declared cooked artifact, with a validated runtime-relative path.</param>
+    /// <returns>True only for model artifacts beneath the CPU companion namespace.</returns>
+    static bool IsCpuReadableModelArtifact(PlatformBuildArtifact artifact) {
+        ArgumentNullException.ThrowIfNull(artifact);
+        return string.Equals(artifact.ArtifactKind, "model", StringComparison.OrdinalIgnoreCase)
+            && Ps2TextureCookPath.Normalize(artifact.RelativePath).StartsWith("cooked/cpu-models/", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -332,7 +352,8 @@ public sealed class Ps2PlatformAssetBuilder : IPlatformAssetBuilder, IPlatformLa
 
         ModelAsset modelAsset;
         using (FileStream sourceStream = File.OpenRead(sourcePath)) {
-            modelAsset = AssetSerializer.Deserialize(sourceStream) as ModelAsset;
+            // Cook inputs declare their own policy; the managed build host is not their runtime consumer.
+            modelAsset = global::helengine.files.AssetSerializer.Deserialize(sourceStream) as ModelAsset;
         }
         if (modelAsset == null) {
             throw new InvalidOperationException($"Cooked model artifact '{artifact.RelativePath}' did not deserialize as a model asset.");
