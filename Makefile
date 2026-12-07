@@ -19,6 +19,56 @@ $(error HELENGINE_CORE_CPP_ROOT must point at the generated helengine.core C++ o
 endif
 endif
 
+# Explicit private benchmark builds; ordinary defaults leave compilation unchanged.
+PS2_BENCHMARK_BASELINE ?= 0
+PS2_BENCHMARK_TRACE ?= 0
+ifneq ($(filter-out 0 1,$(PS2_BENCHMARK_BASELINE) $(PS2_BENCHMARK_TRACE)),)
+$(error PS2 benchmark mode flags must be 0 or 1)
+endif
+ifeq ($(PS2_BENCHMARK_BASELINE)$(PS2_BENCHMARK_TRACE),11)
+$(error PS2 benchmark modes are mutually exclusive)
+endif
+ifneq ($(filter 1,$(PS2_BENCHMARK_BASELINE) $(PS2_BENCHMARK_TRACE)),)
+ifneq ($(PS2_MENU_BENCHMARK),0)
+$(error PS2 benchmark protocol cannot enable legacy aggregate profiling)
+endif
+# Validate before passing values through shell/compiler command lines.
+ps2_benchmark_remove_chars = $(if $(strip $(2)),$(call ps2_benchmark_remove_chars,$(subst $(firstword $(2)),,$(1)),$(wordlist 2,999,$(2))),$(1))
+PS2_BENCHMARK_TOKEN_CHARS := A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 _ . -
+PS2_BENCHMARK_DIGITS := 0 1 2 3 4 5 6 7 8 9
+define ps2_benchmark_require_token
+$(if $(strip $($(1))),,$(error Missing $(1)))
+$(if $(call ps2_benchmark_remove_chars,$($(1)),$(PS2_BENCHMARK_TOKEN_CHARS)),$(error Invalid $(1)))
+$(if $(filter yes,$(shell test $$(printf '%s' '$($(1))' | wc -c) -le 80 && echo yes)),,$(error Overlong $(1)))
+endef
+define ps2_benchmark_require_uint
+$(if $(strip $($(1))),,$(error Missing $(1)))
+$(if $(call ps2_benchmark_remove_chars,$($(1)),$(PS2_BENCHMARK_DIGITS)),$(error Invalid $(1)))
+$(if $(filter yes,$(shell test '$($(1))' -ge $(2) 2>/dev/null && test '$($(1))' -le $(3) 2>/dev/null && echo yes)),,$(error Out-of-range $(1)))
+endef
+$(foreach name,CAPTURE_ID SCENE SCENE_GUID,$(eval $(call ps2_benchmark_require_token,PS2_BENCHMARK_$(name))))
+$(eval $(call ps2_benchmark_require_uint,PS2_BENCHMARK_ITERATION,0,4294967295))
+$(eval $(call ps2_benchmark_require_uint,PS2_BENCHMARK_WARMUP_FRAMES,0,30))
+$(eval $(call ps2_benchmark_require_uint,PS2_BENCHMARK_MEASURED_FRAMES,1,$(if $(filter 1,$(PS2_BENCHMARK_TRACE)),3,30)))
+PS2_BENCHMARK_FEATURE_CONFIG := $(HELENGINE_CORE_CPP_ROOT)/helcpp_config.hpp
+ifeq ($(wildcard $(PS2_BENCHMARK_FEATURE_CONFIG)),)
+$(error PS2 benchmark requires generated helcpp_config.hpp at HELENGINE_CORE_CPP_ROOT)
+endif
+PS2_BENCHMARK_GENERATED_PROFILER := $(shell awk '$$1 == "#define" && $$2 == "HE_CPP_FEATURE_RUNTIME_PROFILER" { print $$3 }' '$(PS2_BENCHMARK_FEATURE_CONFIG)')
+ifneq ($(PS2_BENCHMARK_GENERATED_PROFILER),$(PS2_BENCHMARK_TRACE))
+$(error PS2 benchmark mode mismatches generated runtime_profiler feature)
+endif
+PS2_BENCHMARK_CPPFLAGS := \
+ -DHE_PS2_BENCHMARK_BASELINE=$(PS2_BENCHMARK_BASELINE) \
+ -DHE_PS2_BENCHMARK_TRACE=$(PS2_BENCHMARK_TRACE) \
+ -DHE_PS2_BENCHMARK_CAPTURE_ID='"$(PS2_BENCHMARK_CAPTURE_ID)"' \
+ -DHE_PS2_BENCHMARK_SCENE='"$(PS2_BENCHMARK_SCENE)"' \
+ -DHE_PS2_BENCHMARK_SCENE_GUID='"$(PS2_BENCHMARK_SCENE_GUID)"' \
+ -DHE_PS2_BENCHMARK_ITERATION=$(PS2_BENCHMARK_ITERATION) \
+ -DHE_PS2_BENCHMARK_WARMUP_FRAMES=$(PS2_BENCHMARK_WARMUP_FRAMES) \
+ -DHE_PS2_BENCHMARK_MEASURED_FRAMES=$(PS2_BENCHMARK_MEASURED_FRAMES)
+endif
+
 BUILD_DIR ?= build
 TARGET ?= $(BUILD_DIR)/helengine_ps2.elf
 SOURCE_DIR := src
@@ -64,6 +114,9 @@ ifeq ($(PS2_MENU_BENCHMARK),1)
 PS2_SOURCES += $(SOURCE_DIR)/platform/ps2/Ps2RenderCommandCpuProfileSink.cpp
 PS2_SOURCES += $(SOURCE_DIR)/platform/ps2/Ps2PlaybackCpuProfile.cpp
 endif
+ifeq ($(PS2_BENCHMARK_TRACE),1)
+PS2_SOURCES += $(SOURCE_DIR)/platform/ps2/profiling/Ps2BenchmarkCpuProfileSink.cpp
+endif
 VU_PROGRAM_SOURCES := \
 	$(SOURCE_DIR)/platform/ps2/rendering/vu/programs/Ps2OpaqueDraw3D.vsm \
 	$(SOURCE_DIR)/platform/ps2/rendering/vu/programs/Ps2OpaqueTexturedDraw3D.vsm \
@@ -102,6 +155,8 @@ CPPFLAGS := \
 	-I$(PS2SDK)/ports/include \
 	-I$(GENERATED_CORE_STAGE_ROOT) \
 	$(GSKIT_CFLAGS)
+
+CPPFLAGS += $(PS2_BENCHMARK_CPPFLAGS)
 
 CXXFLAGS := \
 	-std=gnu++20 \

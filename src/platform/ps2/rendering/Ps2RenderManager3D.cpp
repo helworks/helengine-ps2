@@ -1,4 +1,7 @@
 #include "platform/ps2/rendering/Ps2RenderManager3D.hpp"
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+#include "platform/ps2/profiling/Ps2BenchmarkRecorder.hpp"
+#endif
 
 #include <algorithm>
 #include <cmath>
@@ -122,6 +125,13 @@ namespace helengine::ps2 {
         }
 
         void AppendDiagnosticToHostBootLog(const std::string& message) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+            // All callers are informational batch/proxy diagnostics. Keep their
+            // counters and rendering/readback work; omit only diagnostic file I/O.
+            // Rendering exceptions use their existing separate error path.
+            (void)message;
+            return;
+#endif
             const char* candidatePaths[] = {
                 "host:ps2_bootlog.txt",
                 "host0:ps2_bootlog.txt"

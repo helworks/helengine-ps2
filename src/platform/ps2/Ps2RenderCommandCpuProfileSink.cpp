@@ -58,7 +58,7 @@ namespace helengine::ps2 {
         throw std::logic_error("PS2 command profiling must not be attached to Core updates.");
     }
 
-    void Ps2RenderCommandCpuProfileSink::RegisterType(::IUpdateable*, uint32_t, std::string) {
+    void Ps2RenderCommandCpuProfileSink::RegisterType(::IUpdateable*, uint32_t, HeCppString) {
         throw std::logic_error("PS2 command profiling does not register update types.");
     }
 

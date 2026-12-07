@@ -24,7 +24,7 @@ namespace helengine::ps2 {
         void RecordUpdateable(::IUpdateable* item, int32_t index, uint32_t typeHash,
             uint32_t ownerSceneEntityId, uint64_t elapsedMicroseconds) override;
         /// Rejects update-type registration so accidental Core-wide instrumentation is visible.
-        void RegisterType(::IUpdateable* item, uint32_t typeHash, std::string typeName) override;
+        void RegisterType(::IUpdateable* item, uint32_t typeHash, HeCppString typeName) override;
         /// Produces stage means, segment counts and the unclassified build residual, then resets the window.
         std::string CompleteWindow(uint32_t frameCount, double totalBuildMilliseconds);
 

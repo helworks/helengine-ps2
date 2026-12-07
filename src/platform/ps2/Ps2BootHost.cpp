@@ -113,6 +113,12 @@
 #include "RuntimeSceneCatalogEntry.hpp"
 #include "SceneLoadMode.hpp"
 #include "RuntimeTexture.hpp"
+#if __has_include("GeneratedRuntimeModuleRegistration.hpp")
+#define HE_PS2_HAS_GENERATED_RUNTIME_MODULES 1
+#include "GeneratedRuntimeModuleRegistration.hpp"
+#else
+#define HE_PS2_HAS_GENERATED_RUNTIME_MODULES 0
+#endif
 #if __has_include("Physics3DRuntimeComponentRegistration.hpp")
 #define HE_PS2_HAS_PHYSICS3D_RUNTIME_REGISTRATION 1
 #include "Physics3DRuntimeComponentRegistration.hpp"
@@ -138,7 +144,57 @@ extern "C" {
     extern u32 Ps2OpaqueTexturedPretransformedDraw3D_CodeEnd __attribute__((section(".vudata")));
 }
 
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+#include <timer.h>
+#include "LoadedSceneRecord.hpp"
+#include "platform/ps2/profiling/Ps2BenchmarkRecorder.hpp"
+#include "platform/ps2/profiling/Ps2BenchmarkClock.hpp"
+#include "platform/ps2/profiling/Ps2BenchmarkReadiness.hpp"
+#if HE_PS2_BENCHMARK_TRACE
+#include "platform/ps2/profiling/Ps2BenchmarkCpuProfileSink.hpp"
+#endif
+#endif
+
 namespace {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+    std::uint64_t BenchmarkAppFrameId=0;
+    std::uint64_t BenchmarkReadRawTicks(){return static_cast<std::uint64_t>(::GetTimerSystemTime());}
+    std::int32_t BenchmarkReadPrescaler(){return static_cast<std::int32_t>(::GetTimerPreScaleFactor());}
+    helengine::ps2::Ps2BenchmarkClock& BenchmarkClock(){
+        static helengine::ps2::Ps2BenchmarkClock clock(BenchmarkReadRawTicks,BenchmarkReadPrescaler);
+        return clock;
+    }
+    std::uint64_t BenchmarkReadUs(){
+        std::uint64_t now=0;
+        if(!BenchmarkClock().ReadMicroseconds(now))helengine::ps2::ActivePs2Benchmark().ClockFault();
+        return now;
+    }
+    bool EmitBenchmarkLine(void*,const char* line){return std::printf("\n%s\n",line)>=0 && std::fflush(stdout)==0;}
+#if HE_PS2_BENCHMARK_TRACE
+    helengine::ps2::Ps2BenchmarkCpuProfileSink& BenchmarkSink(){
+        static helengine::ps2::Ps2BenchmarkCpuProfileSink sink(helengine::ps2::ActivePs2Benchmark(),BenchmarkClock());
+        return sink;
+    }
+#endif
+    bool BenchmarkSceneReady(::Core* core){
+        if(core==nullptr||core->get_SceneManager()==nullptr||core->get_ObjectManager()==nullptr)return false;
+        auto* manager=core->get_SceneManager();auto* loaded=manager->get_LoadedScenes();
+        const auto count=loaded==nullptr?0:loaded->get_Count();
+        auto* scene=count==1?loaded->get_Item(0):nullptr;
+        auto* cameras=core->get_ObjectManager()->get_Cameras();std::uint32_t active=0;
+        if(cameras!=nullptr)for(std::int32_t i=0;i<cameras->get_Count();++i){
+            // Match Ps2RenderManager3D::GetActiveCamera: selection, not a stronger enabled/target claim.
+            auto* camera=he_cpp_try_cast<::CameraComponent>((*cameras)[i]);
+            if(camera==nullptr||camera->get_IsDisposed())continue;
+            auto* parent=camera->get_ParentUnsafe();
+            if(parent==nullptr||parent->get_IsDisposed())continue;
+            active=1;break;
+        }
+        return helengine::ps2::Ps2BenchmarkReadyState{
+            scene!=nullptr&&helengine::ps2::Ps2BenchmarkTokenEqual(scene->get_SceneId().c_str(),HE_PS2_BENCHMARK_SCENE_GUID),
+            manager->get_IsSceneTransitionActive(),manager->get_HasPendingSceneOperations(),static_cast<std::uint32_t>(count),active}.Ready();
+    }
+#endif
     enum class UpdatePhaseDiagnosticMode {
         Full,
         SkipAll,
@@ -183,7 +239,11 @@ namespace {
     constexpr bool EnableFrameTimingDiagnosticHalt = false;
     constexpr bool EnableFirstUpdateStateHalt = false;
     constexpr bool EnablePackagedPhysics3DRegistration = true;
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+    constexpr bool EnablePhysicsWarmupTrace = false;
+#else
     constexpr bool EnablePhysicsWarmupTrace = true;
+#endif
     constexpr UpdatePhaseDiagnosticMode ActiveUpdatePhaseDiagnosticMode = UpdatePhaseDiagnosticMode::Full;
     constexpr const char* StartupSceneDiagnosticOverrideId = nullptr;
     constexpr bool EnableStartupSceneLoadTimingDiagnostic = true;
@@ -1312,6 +1372,9 @@ namespace {
     }
 
     void PrintHostLogStatusLine(const std::string& message) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+        helengine::ps2::ActivePs2Benchmark().DiagnosticIo();
+#endif
         BootLogHistory.push_back(message);
         TrimBootLogHistory();
         std::printf("[helengine-ps2] %s\n", message.c_str());
@@ -1329,6 +1392,9 @@ namespace {
     }
 
     void HostLogOnly(const char* message) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+        helengine::ps2::ActivePs2Benchmark().DiagnosticIo();
+#endif
         if (message == nullptr) {
             return;
         }
@@ -1343,6 +1409,9 @@ namespace {
     }
 
     void BootLog(const char* message) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+        helengine::ps2::ActivePs2Benchmark().DiagnosticIo();
+#endif
         BootLogHistory.push_back(message != nullptr ? message : "");
         TrimBootLogHistory();
         std::printf("[helengine-ps2] %s\n", message);
@@ -1393,6 +1462,11 @@ namespace {
     }
 
     void BootLogRuntimeException(const char* phase, const std::string& detail, ::Core* engineCore, bool includeSceneLoadDiagnostics) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+        auto& benchmark=helengine::ps2::ActivePs2Benchmark();
+        benchmark.AbortFrame();
+        benchmark.Emit(EmitBenchmarkLine,nullptr);
+#endif
         std::string message = std::string(phase) + " exception: " + detail;
         if (includeSceneLoadDiagnostics) {
             message += BuildSceneLoadRuntimeDiagnostics(engineCore);
@@ -2185,6 +2259,9 @@ namespace {
               StaticGlyphTexture(nullptr),
               IsDisposed(false),
               IsSceneInvalidationSubscribed(false) {
+#if HE_PS2_BENCHMARK_TRACE
+            CommandListBuilder->SetCpuProfileSink(&BenchmarkSink());
+#endif
 #if HE_PS2_MENU_BENCHMARK
             CommandListBuilder->SetCpuProfileSink(&FrameTimingCommandProfileSink);
             FrameTimingCommandListBuilder = CommandListBuilder;
@@ -2511,12 +2588,10 @@ namespace {
             }
 
             List<::ICamera*>* cameras = core->get_ObjectManager()->get_Cameras();
-            if (cameras == nullptr) {
-                return;
-            }
+            const int32_t cameraCount = cameras == nullptr ? 0 : cameras->get_Count();
 
             std::vector<::float4> clipStack;
-            for (int32_t cameraIndex = 0; cameraIndex < cameras->get_Count(); cameraIndex++) {
+            for (int32_t cameraIndex = 0; cameraIndex < cameraCount; cameraIndex++) {
                 ::ICamera* camera = (*cameras)[cameraIndex];
                 if (camera == nullptr || camera->get_RenderQueue2D() == nullptr) {
                     continue;
@@ -2695,6 +2770,26 @@ namespace {
 #endif
                 const std::clock_t commandPlaybackEndTicks = std::clock();
                 LastRender2dCommandPlaybackMilliseconds += ResolveMillisecondsFromClockTicks(commandPlaybackStartTicks, commandPlaybackEndTicks);
+            }
+
+            // This list is already in physical GS pixels and is consumed before present. No
+            // camera clip stack or retained static-text command cache applies to this pass.
+            ::RenderCommandList2D* indicator = BuildDebugBuildIndicatorCommands(ActiveGsGlobal->Width, ActiveGsGlobal->Height);
+            if (indicator != nullptr && indicator->get_Count() > 0) {
+                gsKit_set_scissor(ActiveGsGlobal, GS_SCISSOR_RESET);
+                for (int32_t commandIndex = 0; commandIndex < indicator->get_Count(); ++commandIndex) {
+                    const ::RenderCommand2DType type = indicator->GetCommandType(commandIndex);
+                    if (type == ::RenderCommand2DType::RoundedRect) {
+                        FlushGlyphBatch();
+                        const int32_t payload = indicator->GetRoundedRectPayloadIndex(commandIndex);
+                        DrawSolidQuad(indicator->GetRoundedRectBounds(payload), indicator->GetRoundedRectFillColor(payload), nullptr);
+                    } else if (type == ::RenderCommand2DType::GlyphQuad) {
+                        const int32_t payload = indicator->GetGlyphQuadPayloadIndex(commandIndex);
+                        AppendGlyphQuadToBatch(indicator->GetGlyphQuadTexture(payload), indicator->GetGlyphQuadBounds(payload),
+                            indicator->GetGlyphQuadSourceRect(payload), indicator->GetGlyphQuadColor(payload));
+                    }
+                }
+                FlushGlyphBatch();
             }
 
             if (TexturedQuadAlphaStateActive) {
@@ -3238,6 +3333,12 @@ namespace helengine::ps2 {
         sceCdDiskReady(0);
         BootLog("cdvd ready");
         EngineOptions = new CoreInitializationOptions();
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+        if(!BenchmarkClock().Arm())helengine::ps2::ActivePs2Benchmark().ClockFault();
+#if HE_PS2_BENCHMARK_TRACE
+        EngineOptions->set_CpuProfileSink(&BenchmarkSink());
+#endif
+#endif
         EngineOptions->set_ContentStreamSource(new helengine::ps2::Ps2DiscContentStreamSource());
         EngineOptions->set_UpdateOrderLayers(1);
         EngineOptions->set_RenderOrderLayers3D(1);
@@ -3285,11 +3386,14 @@ namespace helengine::ps2 {
             EngineInputBackend,
             EnginePlatformInfo,
             EngineOptions);
+#if HE_PS2_HAS_GENERATED_RUNTIME_MODULES
+        ::RegisterGeneratedRuntimeModules(EngineCore);
+#endif
         EngineCore->SetAudioBackend(EngineAudioBackend);
         BootLog("core initialized");
         RenderManager2DBackend.ConfigureTextCommandReuse(
             he_get_runtime_render2d_text_command_reuse_memory_budget_bytes(), EngineCore->get_SceneManager());
-#if HE_PS2_HAS_PHYSICS3D_RUNTIME_REGISTRATION
+#if HE_PS2_HAS_PHYSICS3D_RUNTIME_REGISTRATION && !HE_PS2_HAS_GENERATED_RUNTIME_MODULES
         if (EnablePackagedPhysics3DRegistration && HasPackagedPhysics3DScenes()) {
             if (EnablePhysicsWarmupTrace) {
                 HostLogLabeledMemoryDiagnostics("before-physics-register", EngineCore);
@@ -3509,6 +3613,23 @@ namespace helengine::ps2 {
         while (true) {
             try {
                 const std::uint32_t frameHeartbeat = frameHeartbeatIndex++;
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                auto& benchmark=helengine::ps2::ActivePs2Benchmark();
+                if(benchmark.NeedsGuardConfirmation()){
+                    benchmark.ConfirmSubmission(BenchmarkSceneReady(EngineCore),BenchmarkAppFrameId,
+                        reinterpret_cast<std::uintptr_t>(EngineCore),static_cast<std::uint32_t>(GsGlobal->ActiveBuffer),BenchmarkReadUs());
+                }
+                if(benchmark.IsDone()&&!benchmark.WasExported())benchmark.Emit(EmitBenchmarkLine,nullptr);
+                if(BenchmarkAppFrameId==UINT64_MAX)benchmark.AbortFrame();else ++BenchmarkAppFrameId;
+                helengine::ps2::Ps2BenchmarkEndpoints benchmarkPhases{};
+                helengine::ps2::Ps2BenchmarkSubmission benchmarkSubmission{};
+                benchmarkSubmission.FrameId=BenchmarkAppFrameId;
+                benchmarkSubmission.Core=reinterpret_cast<std::uintptr_t>(EngineCore);
+                const bool benchmarkReady=BenchmarkSceneReady(EngineCore);
+                const auto benchmarkFrameStart=BenchmarkReadUs();
+                benchmark.Begin(BenchmarkAppFrameId,benchmarkReady,benchmarkFrameStart,
+                    reinterpret_cast<std::uintptr_t>(EngineCore),static_cast<std::uint32_t>(GsGlobal->ActiveBuffer));
+#endif
                 if (EnableFrameBoundaryHeartbeatDiagnostics) {
                     BootLog(std::string("frame heartbeat=") + std::to_string(frameHeartbeat) + " stage=Begin");
                 }
@@ -3529,7 +3650,14 @@ namespace helengine::ps2 {
                 if (EngineCore != 0) {
                     try {
                         if (ActiveUpdatePhaseDiagnosticMode == UpdatePhaseDiagnosticMode::Full) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                            benchmarkPhases.UpdateStart=BenchmarkReadUs();
+#endif
                             EngineCore->Update();
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                            benchmarkPhases.UpdateEnd=BenchmarkReadUs();
+                            benchmarkPhases.PreDrawStart=benchmarkPhases.UpdateEnd;
+#endif
                             if (EnablePhysicsWarmupTrace && EnablePackagedPhysics3DRegistration && EngineCore->get_PhysicsRuntime() != nullptr) {
                                 PhysicsWarmupUpdateCount += 1;
                                 if (ShouldLogPhysicsWarmupUpdateCount(PhysicsWarmupUpdateCount)) {
@@ -3715,7 +3843,16 @@ namespace helengine::ps2 {
                             CubeFrameBoundaryCheckpointLogged = true;
                             BootLog("cube frame checkpoint: before EngineCore->Draw");
                         }
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                        benchmarkPhases.PreDrawEnd=BenchmarkReadUs();
+                        benchmarkPhases.Draw3DStart=benchmarkPhases.PreDrawEnd;
+#endif
                         EngineCore->Draw();
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                        benchmarkPhases.Draw3DEnd=BenchmarkReadUs();
+                        benchmarkSubmission.Draw3DReturned=true;
+                        benchmarkSubmission.Triangles=RenderManager3DBackend.GetLastSubmittedTriangleCount();
+#endif
                         if (EnableCubeRuntimeDiagnostics
                             && !CubeFrameDrawReturnedLogged
                             && IsCubeRuntimeDiagnosticsSceneActive(EngineCore)) {
@@ -3757,11 +3894,23 @@ namespace helengine::ps2 {
                         CubeFrameGifWaitBeginLogged = true;
                         BootLog("cube frame checkpoint: before dma_channel_wait(DMA_CHANNEL_VIF1)");
                     }
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.VifStart=BenchmarkReadUs();
+#endif
                     dma_channel_wait(DMA_CHANNEL_VIF1, 0);
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.VifEnd=BenchmarkReadUs();
+#endif
                     frameVifWaitEndTicks = std::clock();
                     RenderManager3DBackend.SetLastVifDrainMilliseconds(
                         ResolveMillisecondsFromClockTicks(frameDraw3dEndTicks, frameVifWaitEndTicks));
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.GifStart=BenchmarkReadUs();
+#endif
                     dma_channel_wait(DMA_CHANNEL_GIF, 0);
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.GifEnd=BenchmarkReadUs();
+#endif
                     if (EnableCubeRuntimeDiagnostics
                         && !CubeFrameGifWaitEndLogged
                         && IsCubeRuntimeDiagnosticsSceneActive(EngineCore)) {
@@ -3852,12 +4001,18 @@ namespace helengine::ps2 {
 
                     if (EngineCore->get_ObjectManager() != nullptr &&
                         EngineCore->get_ObjectManager()->get_Drawables2D() != nullptr) {
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                        benchmarkPhases.Draw2DStart=BenchmarkReadUs();
+#endif
                         const int32_t previousZBuffering = GsGlobal->ZBuffering;
                         GsGlobal->ZBuffering = GS_SETTING_OFF;
                         gsKit_set_test(GsGlobal, GS_ZTEST_OFF);
 
                         try {
                             EngineRenderManager2D->Draw();
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                            benchmarkSubmission.Draw2DReturned=true;
+#endif
                             GsGlobal->ZBuffering = previousZBuffering;
                             if (GsGlobal->ZBuffering == GS_SETTING_ON) {
                                 gsKit_set_test(GsGlobal, GS_ZTEST_ON);
@@ -3879,6 +4034,9 @@ namespace helengine::ps2 {
                             }
                         }
 
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                        benchmarkPhases.Draw2DEnd=BenchmarkReadUs();
+#endif
                         if (!FirstFramePresentCheckpointLogged) {
                             BootLog("P0 after draw2d");
                         }
@@ -3899,14 +4057,24 @@ namespace helengine::ps2 {
                     if (!FirstFramePresentCheckpointLogged) {
                         BootLog("P1 before queue_exec");
                     }
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.SubmitStart=BenchmarkReadUs();
+#endif
                     gsKit_queue_exec(GsGlobal);
                     if (!FirstFramePresentCheckpointLogged) {
                         BootLog("P2 after queue_exec");
                     }
                     gsKit_finish();
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmarkPhases.SubmitEnd=BenchmarkReadUs();
+                    benchmark.End(BenchmarkSceneReady(EngineCore),benchmarkPhases.SubmitEnd,benchmarkPhases,benchmarkSubmission);
+#endif
                     gsKit_display_buffer(GsGlobal);
                     GsGlobal->ActiveBuffer ^= 1;
                     gsKit_setactive(GsGlobal);
+#if HE_PS2_BENCHMARK_BASELINE || HE_PS2_BENCHMARK_TRACE
+                    benchmark.MarkSubmissionReturned(BenchmarkAppFrameId,reinterpret_cast<std::uintptr_t>(EngineCore),static_cast<std::uint32_t>(GsGlobal->ActiveBuffer));
+#endif
                     if (!FirstFramePresentCheckpointLogged) {
                         BootLog("P3 after double-buffer present");
                         FirstFramePresentCheckpointLogged = true;
