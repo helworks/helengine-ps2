@@ -1,0 +1,212 @@
+{
+  "disc": "5c3d625bf6e383ca2db6387579674fad2aa17da8674b04aa50513e3b24f62f75",
+  "host": "9ca22f2c5ec1bfaf53d99f422378b65cb3ef9064ff5aa5d4e4f09ccac90f109e",
+  "manifest": "232b96f48d786a3ecc4438b60492ece91015e5bfe10604513501f36681c91c6a",
+  "profiles": {
+    "Ram256": {
+      "commonGS": {
+        "bytes": 2320,
+        "commandBytesSha256": "7bf4a89117d3482aa1e81a48cf23e6860f46cef2ff23f69db73ae5bcc7055a88",
+        "commands": 10,
+        "complete": false,
+        "draws": 1,
+        "fields": 340,
+        "formats": {
+          "image": 0,
+          "image2": 0,
+          "packed": 10,
+          "reglist": 0
+        },
+        "indices": 20,
+        "lastTicks": 1666882561,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "tags": 10
+      },
+      "cpu": 100,
+      "eeCost": [
+        49361003,
+        363505196,
+        363505196
+      ],
+      "extendedGS": {
+        "bytes": 2319472,
+        "commandBytesSha256": "deb4812144d16d830055726b33c254231e5a681c7c43ff11946218f9d0b85cb0",
+        "commands": 2759,
+        "complete": false,
+        "draws": 640,
+        "fields": 720,
+        "formats": {
+          "image": 10,
+          "image2": 0,
+          "packed": 2314,
+          "reglist": 435
+        },
+        "indices": 32754,
+        "lastTicks": 3536528168,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          102,
+          0,
+          0,
+          538,
+          0
+        ],
+        "tags": 2759
+      },
+      "gifCost": [
+        256,
+        143772,
+        143772
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "probe": {
+        "capacityMiB": 256,
+        "completed": 7,
+        "errors": 0,
+        "sliceMask": 254,
+        "status": 2,
+        "submissions": 2,
+        "words": 56,
+        "written": 254
+      },
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "bb7bd920da4018a50058c63c61db5af6c7f1298e7634455060d7b12fa484d768",
+        "400": "bb7bd920da4018a50058c63c61db5af6c7f1298e7634455060d7b12fa484d768",
+        "720": "ff5e98648bbaf4b4a1985af8ba71650684105ccb03c8d4dcff4ad40a60a790c1"
+      },
+      "sampleWindowEnd": 720
+    },
+    "Ram32": {
+      "commonGS": {
+        "bytes": 2320,
+        "commandBytesSha256": "7bf4a89117d3482aa1e81a48cf23e6860f46cef2ff23f69db73ae5bcc7055a88",
+        "commands": 10,
+        "complete": false,
+        "draws": 1,
+        "fields": 340,
+        "formats": {
+          "image": 0,
+          "image2": 0,
+          "packed": 10,
+          "reglist": 0
+        },
+        "indices": 20,
+        "lastTicks": 1666882561,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "tags": 10
+      },
+      "cpu": 100,
+      "eeCost": [
+        49362493,
+        363518536,
+        363518536
+      ],
+      "extendedGS": {
+        "bytes": 2318928,
+        "commandBytesSha256": "192113a19b16b75af7127e59e8f5983f5928dc1e959e41db3796ac26185d924a",
+        "commands": 2753,
+        "complete": false,
+        "draws": 640,
+        "fields": 720,
+        "formats": {
+          "image": 10,
+          "image2": 0,
+          "packed": 2308,
+          "reglist": 435
+        },
+        "indices": 32754,
+        "lastTicks": 3536528164,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          102,
+          0,
+          0,
+          538,
+          0
+        ],
+        "tags": 2753
+      },
+      "gifCost": [
+        256,
+        143772,
+        143772
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "probe": {
+        "capacityMiB": 32,
+        "completed": 0,
+        "errors": 0,
+        "sliceMask": 0,
+        "status": 3,
+        "submissions": 1,
+        "words": 0,
+        "written": 0
+      },
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "bb7bd920da4018a50058c63c61db5af6c7f1298e7634455060d7b12fa484d768",
+        "400": "bb7bd920da4018a50058c63c61db5af6c7f1298e7634455060d7b12fa484d768",
+        "720": "ff5e98648bbaf4b4a1985af8ba71650684105ccb03c8d4dcff4ad40a60a790c1"
+      },
+      "sampleWindowEnd": 720
+    }
+  },
+  "ranking_eligible": false
+}

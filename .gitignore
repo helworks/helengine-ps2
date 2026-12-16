@@ -6,6 +6,7 @@ render-validation-output/
 .codex-build
 .worktrees/
 build/
+!/tools/harness/tuning/build/
 *.elf
 *.map
 tmp/

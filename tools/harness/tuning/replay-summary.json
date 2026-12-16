@@ -1,0 +1,1196 @@
+{
+  "additionalMaxCpu32": {
+    "gs": {
+      "bytes": 131878608,
+      "commandBytesSha256": "e8fc71cf2629317277c30e646b3a230b318df1553b2cd253bd73ea7ec002c8fc",
+      "commands": 262109,
+      "complete": false,
+      "draws": 43681,
+      "fields": 400,
+      "formats": {
+        "image": 2,
+        "image2": 0,
+        "packed": 247548,
+        "reglist": 14559
+      },
+      "indices": 2750918,
+      "lastTicks": 1962419400,
+      "pendingPayloadBytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "primitives": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        43681,
+        0
+      ],
+      "tags": 262109
+    },
+    "launches": 1,
+    "rgbSha256": {
+      "340": "9a9ea258d6cd38bfbcf32156230696689c773b0695571bffa717c6045b7d01e6",
+      "380": "966318a37a5c5c4f71d2a9aa941b119ddcf2f7254a211f200a25c27740cfe2db",
+      "400": "fce355760f7dd8961dcab04301addebde47b9b3ffbe68542860cc9957dfcab7f"
+    }
+  },
+  "disc": "304298efa594c019006e0d647d8f0d6e99b3aafb8f44343a4b63965e6ea846ba",
+  "host": "9ca22f2c5ec1bfaf53d99f422378b65cb3ef9064ff5aa5d4e4f09ccac90f109e",
+  "profiles": {
+    "Both256": {
+      "commonGS": {
+        "bytes": 8118560,
+        "commandBytesSha256": "09b1f459eb4d9bd2a5e9cef125eb8f6fbb1e038b8b1373f9debeae7b140af365",
+        "commands": 16289,
+        "complete": false,
+        "draws": 2710,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 15385,
+          "reglist": 902
+        },
+        "indices": 168020,
+        "lastTicks": 1667207281,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2710,
+          0
+        ],
+        "tags": 16289
+      },
+      "cpu": 800,
+      "eeCost": [
+        268435456,
+        2869317725,
+        358664715
+      ],
+      "extendedGS": {
+        "bytes": 23434640,
+        "commandBytesSha256": "7aa6a1324c19fd54dce639becdd971a4ad93d4401011e1aeae32a40c66ae57d0",
+        "commands": 46829,
+        "complete": false,
+        "draws": 7801,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 44228,
+          "reglist": 2599
+        },
+        "indices": 487682,
+        "lastTicks": 1962414484,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7801,
+          0
+        ],
+        "tags": 46829
+      },
+      "gifCost": [
+        10494,
+        2366194,
+        298979
+      ],
+      "gpu": 800,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "8ba0d08f85ddf2b3ea730f56f69cc68c6d500c887194456d3b06990b7642669f",
+        "380": "4ccc5fa2e5aedd7a9a46986c918e7123cd58eb603f5fca5d0bfea418477105fd",
+        "400": "79d0d56932dafb5a8dd1368d4e52f549bdd9e9a7e79a8d784ae23bda796de970"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Both32": {
+      "commonGS": {
+        "bytes": 8118560,
+        "commandBytesSha256": "09b1f459eb4d9bd2a5e9cef125eb8f6fbb1e038b8b1373f9debeae7b140af365",
+        "commands": 16289,
+        "complete": false,
+        "draws": 2710,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 15385,
+          "reglist": 902
+        },
+        "indices": 168020,
+        "lastTicks": 1667207281,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2710,
+          0
+        ],
+        "tags": 16289
+      },
+      "cpu": 800,
+      "eeCost": [
+        268435456,
+        2869317725,
+        358664715
+      ],
+      "extendedGS": {
+        "bytes": 23434640,
+        "commandBytesSha256": "7aa6a1324c19fd54dce639becdd971a4ad93d4401011e1aeae32a40c66ae57d0",
+        "commands": 46829,
+        "complete": false,
+        "draws": 7801,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 44228,
+          "reglist": 2599
+        },
+        "indices": 487682,
+        "lastTicks": 1962414484,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7801,
+          0
+        ],
+        "tags": 46829
+      },
+      "gifCost": [
+        10494,
+        2366194,
+        298979
+      ],
+      "gpu": 800,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "8ba0d08f85ddf2b3ea730f56f69cc68c6d500c887194456d3b06990b7642669f",
+        "380": "4ccc5fa2e5aedd7a9a46986c918e7123cd58eb603f5fca5d0bfea418477105fd",
+        "400": "79d0d56932dafb5a8dd1368d4e52f549bdd9e9a7e79a8d784ae23bda796de970"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Cpu256": {
+      "commonGS": {
+        "bytes": 8091824,
+        "commandBytesSha256": "0ae9c2dd20978b22a19c7c79595e4ab2818db0fdde5eb5854177262ddacc71be",
+        "commands": 16235,
+        "complete": false,
+        "draws": 2701,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 15334,
+          "reglist": 899
+        },
+        "indices": 167462,
+        "lastTicks": 1667207281,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2701,
+          0
+        ],
+        "tags": 16235
+      },
+      "cpu": 800,
+      "eeCost": [
+        268435456,
+        2829019657,
+        353627457
+      ],
+      "extendedGS": {
+        "bytes": 23327280,
+        "commandBytesSha256": "78e2a9ca1ca3cffde455eba55070d4162615cf23ce0461cd4b1918d8f843af80",
+        "commands": 46619,
+        "complete": false,
+        "draws": 7765,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 44030,
+          "reglist": 2587
+        },
+        "indices": 485430,
+        "lastTicks": 1962414480,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7765,
+          0
+        ],
+        "tags": 46619
+      },
+      "gifCost": [
+        10274,
+        2316474,
+        2316474
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "c20e5d312bd9ab12f49b1b698e26692a62d8b13fd7dab3f383d8a4a6ff4bf82a",
+        "380": "459d0076738c3eafedaaa47e3e004fbc85fc806ee3cf1f0af64f84b156a2c044",
+        "400": "2216b2a19a66dbe0fde88b276ab4d7dc9a6f6bc83455e10b670e64982b528627"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Cpu32": {
+      "commonGS": {
+        "bytes": 8091824,
+        "commandBytesSha256": "0ae9c2dd20978b22a19c7c79595e4ab2818db0fdde5eb5854177262ddacc71be",
+        "commands": 16235,
+        "complete": false,
+        "draws": 2701,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 15334,
+          "reglist": 899
+        },
+        "indices": 167462,
+        "lastTicks": 1667207281,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2701,
+          0
+        ],
+        "tags": 16235
+      },
+      "cpu": 800,
+      "eeCost": [
+        268435456,
+        2829019657,
+        353627457
+      ],
+      "extendedGS": {
+        "bytes": 23327280,
+        "commandBytesSha256": "78e2a9ca1ca3cffde455eba55070d4162615cf23ce0461cd4b1918d8f843af80",
+        "commands": 46619,
+        "complete": false,
+        "draws": 7765,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 44030,
+          "reglist": 2587
+        },
+        "indices": 485430,
+        "lastTicks": 1962414480,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7765,
+          0
+        ],
+        "tags": 46619
+      },
+      "gifCost": [
+        10274,
+        2316474,
+        2316474
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "c20e5d312bd9ab12f49b1b698e26692a62d8b13fd7dab3f383d8a4a6ff4bf82a",
+        "380": "459d0076738c3eafedaaa47e3e004fbc85fc806ee3cf1f0af64f84b156a2c044",
+        "400": "2216b2a19a66dbe0fde88b276ab4d7dc9a6f6bc83455e10b670e64982b528627"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Gpu256": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158103,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44266427,
+        377832147,
+        377832147
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365280,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        29121
+      ],
+      "gpu": 800,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "8f103e6bcb58677148c5c5a9dd6ec6c9379f324c0e1c9a4e47fbcaf528d05346",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Gpu32": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158103,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44266427,
+        377832147,
+        377832147
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365280,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        29121
+      ],
+      "gpu": 800,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "8f103e6bcb58677148c5c5a9dd6ec6c9379f324c0e1c9a4e47fbcaf528d05346",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    },
+    "MaxBoth256": {
+      "commonGS": {
+        "bytes": 47889520,
+        "commandBytesSha256": "7d974aaf52f6a01d30e4a9a72e009016118c3e4d23d9d44bc5a3c19c60b9015e",
+        "commands": 95579,
+        "complete": false,
+        "draws": 15925,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 90270,
+          "reglist": 5307
+        },
+        "indices": 998050,
+        "lastTicks": 1667212200,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15925,
+          0
+        ],
+        "tags": 95579
+      },
+      "cpu": 8000,
+      "eeCost": [
+        624886080,
+        5457228029,
+        68215350
+      ],
+      "gifCost": [
+        16384,
+        3700634,
+        56410
+      ],
+      "gpu": 8000,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "287afc5f0c81ffba855ae30ea695f6a9a7d31c75b8b41a5429e85a9382d1fec5"
+      },
+      "sampleWindowEnd": 340
+    },
+    "MaxBoth32": {
+      "commonGS": {
+        "bytes": 47889520,
+        "commandBytesSha256": "7d974aaf52f6a01d30e4a9a72e009016118c3e4d23d9d44bc5a3c19c60b9015e",
+        "commands": 95579,
+        "complete": false,
+        "draws": 15925,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 90270,
+          "reglist": 5307
+        },
+        "indices": 998050,
+        "lastTicks": 1667212200,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15925,
+          0
+        ],
+        "tags": 95579
+      },
+      "cpu": 8000,
+      "eeCost": [
+        624886080,
+        5457228029,
+        68215350
+      ],
+      "gifCost": [
+        16384,
+        3700634,
+        56410
+      ],
+      "gpu": 8000,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "287afc5f0c81ffba855ae30ea695f6a9a7d31c75b8b41a5429e85a9382d1fec5"
+      },
+      "sampleWindowEnd": 340
+    },
+    "MaxCpu256": {
+      "commonGS": {
+        "bytes": 47220176,
+        "commandBytesSha256": "065436d591c85c60f751f523404b7e49fcabcfbdfc80d4ae65201378dcd9aca0",
+        "commands": 94241,
+        "complete": false,
+        "draws": 15703,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 89006,
+          "reglist": 5233
+        },
+        "indices": 984092,
+        "lastTicks": 1667212201,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15703,
+          0
+        ],
+        "tags": 94241
+      },
+      "cpu": 8000,
+      "eeCost": [
+        709378524,
+        5728398259,
+        71604978
+      ],
+      "gifCost": [
+        16384,
+        3700634,
+        3700634
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "9a9ea258d6cd38bfbcf32156230696689c773b0695571bffa717c6045b7d01e6"
+      },
+      "sampleWindowEnd": 340
+    },
+    "MaxCpu32": {
+      "commonGS": {
+        "bytes": 47220176,
+        "commandBytesSha256": "065436d591c85c60f751f523404b7e49fcabcfbdfc80d4ae65201378dcd9aca0",
+        "commands": 94241,
+        "complete": false,
+        "draws": 15703,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 89006,
+          "reglist": 5233
+        },
+        "indices": 984092,
+        "lastTicks": 1667212201,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15703,
+          0
+        ],
+        "tags": 94241
+      },
+      "cpu": 8000,
+      "eeCost": [
+        709378524,
+        5728398259,
+        71604978
+      ],
+      "gifCost": [
+        16384,
+        3700634,
+        3700634
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "9a9ea258d6cd38bfbcf32156230696689c773b0695571bffa717c6045b7d01e6"
+      },
+      "sampleWindowEnd": 340
+    },
+    "MaxGpu256": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158132,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44262727,
+        377819689,
+        377819689
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365280,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        3515
+      ],
+      "gpu": 8000,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "8f103e6bcb58677148c5c5a9dd6ec6c9379f324c0e1c9a4e47fbcaf528d05346",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    },
+    "MaxGpu32": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158132,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44262727,
+        377819689,
+        377819689
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365280,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        3515
+      ],
+      "gpu": 8000,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "8f103e6bcb58677148c5c5a9dd6ec6c9379f324c0e1c9a4e47fbcaf528d05346",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Stock256": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158093,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44327120,
+        378045825,
+        378045825
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365282,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        230282
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 256,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "f99d88e361461ab3f7e2c65e91f5a9b837c1ff0adbcc6970afc1a5479894475b",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    },
+    "Stock32": {
+      "commonGS": {
+        "bytes": 519024,
+        "commandBytesSha256": "df5e35069d80611c08934d6f5ef6087b6379a861bad6c82ea2bbc688cef01e6a",
+        "commands": 965,
+        "complete": false,
+        "draws": 157,
+        "fields": 340,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 912,
+          "reglist": 51
+        },
+        "indices": 9424,
+        "lastTicks": 1667158093,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          157,
+          0
+        ],
+        "tags": 965
+      },
+      "cpu": 100,
+      "eeCost": [
+        44327120,
+        378045825,
+        378045825
+      ],
+      "extendedGS": {
+        "bytes": 2580448,
+        "commandBytesSha256": "29adb479534d51615c713d88507a3e092a8717c3f3b990f9de62ec4f3f114999",
+        "commands": 5129,
+        "complete": false,
+        "draws": 850,
+        "fields": 400,
+        "formats": {
+          "image": 2,
+          "image2": 0,
+          "packed": 4845,
+          "reglist": 282
+        },
+        "indices": 52436,
+        "lastTicks": 1962365282,
+        "pendingPayloadBytes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "primitives": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "tags": 5129
+      },
+      "gifCost": [
+        1024,
+        230282,
+        230282
+      ],
+      "gpu": 100,
+      "launches": 2,
+      "postVSyncBytes": [
+        0,
+        0
+      ],
+      "ramMiB": 32,
+      "rgbSha256": {
+        "340": "2c564a97ec6afab975db28827a83904bb70f05c387fe4a654f64843ec2ba3ede",
+        "380": "f99d88e361461ab3f7e2c65e91f5a9b837c1ff0adbcc6970afc1a5479894475b",
+        "400": "da4092d6003097129728f326e4b6923241e86eee652853601d8675ed8d7f9117"
+      },
+      "sampleWindowEnd": 400
+    }
+  },
+  "ranking_eligible": false
+}
